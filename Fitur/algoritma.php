@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../fitur/';
+include '../fitur/tes.php';
 
 const MARGIN_PSU = 1.4;
 
