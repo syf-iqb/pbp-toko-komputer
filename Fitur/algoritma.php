@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../koneksi/koneksi.php';
+include '../fitur/';
 
 const MARGIN_PSU = 1.4;
 
