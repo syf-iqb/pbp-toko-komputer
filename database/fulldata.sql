@@ -350,9 +350,8 @@ CREATE TABLE IF NOT EXISTS `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `password`, `alamat`, `no_telepon`, `role`) VALUES
-(1, 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', NULL, NULL, 'admin'),
-(2, 'pobi', '$2y$10$aJo7tGrqrgdt.MfChDLq6upOORp7.hX518m9OZbf8w9zYmL56U6Iq', '222', '222', 'user'),
-(3, 'tes', '$2y$10$cYI5bD3GJpJyjSr71.Z6se0aokQ5EOx/WSlTAkHCn3oLzJzvybRuG', '22', '22', 'admin');
+(1, 'pobi', '$2y$10$aJo7tGrqrgdt.MfChDLq6upOORp7.hX518m9OZbf8w9zYmL56U6Iq', '222', '222', 'user'),
+(2, 'tes', '$2y$10$cYI5bD3GJpJyjSr71.Z6se0aokQ5EOx/WSlTAkHCn3oLzJzvybRuG', '22', '22', 'admin');
 
 --
 -- Constraints for dumped tables
