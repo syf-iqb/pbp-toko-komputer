@@ -89,6 +89,7 @@ if (isset($_POST['checkout']) && !empty($_SESSION['keranjang'])) {
 $items_detail = [];
 $grand_total  = 0;
 
+
 foreach ($_SESSION['keranjang'] as $key => $item) {
     $tipe    = mysqli_real_escape_string($koneksi, $item['part_type']);
     $part_id = (int) $item['part_id'];
@@ -109,6 +110,7 @@ foreach ($_SESSION['keranjang'] as $key => $item) {
         ];
     }
 }
+$_SESSION['grand_total'] = $grand_total;
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -189,8 +191,11 @@ foreach ($_SESSION['keranjang'] as $key => $item) {
             <button type="submit" name="update" class="btn btn-outline-secondary">Update Keranjang</button>
             <div class="text-end">
                 <p class="fs-5 fw-bold mb-2">Total: Rp <?= number_format($grand_total, 0, ',', '.') ?></p>
-                <button type="submit" name="checkout" class="btn btn-success px-4"
-                        onclick="return confirm('Lanjutkan checkout?')">Checkout</button>
+                
+                <button type="button" class="btn btn-success px-4"
+                    onclick="if (confirm('Lanjutkan checkout?')) location.href='pembayaran.php'">
+                    Pilih Metode Pembayaran
+                </button>
             </div>
         </div>
     </form>
