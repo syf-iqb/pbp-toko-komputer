@@ -58,3 +58,5 @@ Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
     Buka <code>http://localhost/pbp-toko-komputer/</code> di browser.
   </li>
 </ol>
+
+# 📷 SCREENSHOTS
