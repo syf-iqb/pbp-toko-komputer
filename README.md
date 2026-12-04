@@ -5,7 +5,6 @@ Pelanggan dapat membeli barang dagangan di katalog, dengan memasukkannya di kera
 Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
 
 # ⚙ FITUR
-
 <table> 
   <tr> 
     <th align="center">👤 Pelanggan</th> 
@@ -26,8 +25,7 @@ Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
       • Dashboard daftar produk<br> 
       • Filter produk per tipe<br> 
       • Tambah produk<br> 
-      • Edit harga, stok &amp; foto<br> 
-      • Reset stok<br> 
+      • Edit harga, stok dan foto<br> 
       • Hapus produk 
     </td> 
     <td valign="top"> 
@@ -36,3 +34,6 @@ Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
     </td> 
   </tr> 
 </table>
+
+# 🚩 CARA MENJALANKAN SECARA LOCAL
+1. Siapkan aplikasi 
