@@ -1,4 +1,5 @@
 <?php
+session_start();
 include '../compability.php';
 const MARGIN_PSU = 1.4;
 
