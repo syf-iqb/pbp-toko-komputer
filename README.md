@@ -16,8 +16,10 @@ Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
     <td valign="top"> 
       • Registrasi &amp; login<br> 
       • Katalog komponen (CPU, GPU, Motherboard, PSU, RAM)<br> 
-      • Filter produk per tipe<br> • Keranjang belanja<br> 
-      • Checkout (stok berkurang otomatis)<br> 
+      • Filter produk per tipe<br> 
+      • Keranjang belanja<br> 
+      • Checkout<br>
+      • Pembayaran <br>
       • Review &amp; rating produk 
     </td> 
     <td valign="top"> 
