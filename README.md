@@ -1,5 +1,5 @@
 # 🖥️ ArtTech
-#DESKRIPSI
+# DESKRIPSI
 Website toko hardware komputer berbasis PHP native dan MySQL.
 Pelanggan dapat membeli barang dagangan di katalog, dengan memasukkannya di keranjang lalu checkout dan melakukan pembayaran.
 Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
