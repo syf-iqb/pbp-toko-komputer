@@ -35,10 +35,26 @@ Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
   </tr> 
 </table>
 
-# 🚩 CARA MENJALANKAN SECARA LOCAL
-1. Siapkan aplikasi MySQL seperti WampServer atau XAMPP
-2. Download seluruh file pada repo ini
-3. Masukkan folder repo
-  •jika menggunakan WampServer, letakkan file di dalam folder milik wamp yaitu www contoh www/ArTech
-  •jika menggunakan XAMPP, letakkan file di dalam folder milik XAMPP yaitu htdocs contoh htdocs/ArTech
-4.
+# 🚩 Cara Menjalankan
+
+<ol>
+  <li>
+    Install <b>XAMPP</b> atau <b>WampServer</b>, lalu jalankan <b>Apache</b> dan <b>MySQL</b>.
+  </li>
+  <li>
+    Download seluruh file pada repo ini (<b>Code → Download ZIP</b>), lalu ekstrak.
+  </li>
+  <li>
+    Letakkan folder proyek di folder web server dan beri nama <code>pbp-toko-komputer</code>:
+    <ul>
+      <li>Jika menggunakan <b>XAMPP</b>, letakkan di folder <code>htdocs</code>, contoh: <code>htdocs/pbp-toko-komputer</code></li>
+      <li>Jika menggunakan <b>WampServer</b>, letakkan di folder <code>www</code>, contoh: <code>www/pbp-toko-komputer</code></li>
+    </ul>
+  </li>
+  <li>
+    Buka phpMyAdmin (<code>http://localhost/phpmyadmin</code>), buat database bernama <code>fulldata</code>, lalu import file <code>database/fulldata.sql</code>.
+  </li>
+  <li>
+    Buka <code>http://localhost/pbp-toko-komputer/</code> di browser.
+  </li>
+</ol>
