@@ -36,4 +36,9 @@ Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
 </table>
 
 # 🚩 CARA MENJALANKAN SECARA LOCAL
-1. Siapkan aplikasi 
+1. Siapkan aplikasi MySQL seperti WampServer atau XAMPP
+2. Download seluruh file pada repo ini
+3. Masukkan folder repo
+  •jika menggunakan WampServer, letakkan file di dalam folder milik wamp yaitu www contoh www/ArTech
+  •jika menggunakan XAMPP, letakkan file di dalam folder milik XAMPP yaitu htdocs contoh htdocs/ArTech
+4.
