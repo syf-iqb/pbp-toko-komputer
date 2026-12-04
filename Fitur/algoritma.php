@@ -1,4 +1,5 @@
 <?php
+include '../compability.php';
 const MARGIN_PSU = 1.4;
 
 function r1_socket($cpu, $mobo) {
