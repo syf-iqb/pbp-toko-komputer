@@ -5,8 +5,6 @@ Pelanggan dapat membeli barang dagangan di katalog, dengan memasukkannya di kera
 Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
 
 # ⚙ FITUR
-Website ini menyediakan beberapa fitur diantaranya:
-Pelanggan
 
 <table> 
   <tr> 
@@ -23,7 +21,7 @@ Pelanggan
       • Review &amp; rating produk 
     </td> 
     <td valign="top"> 
-        • Dashboard daftar produk<br> 
+      • Dashboard daftar produk<br> 
       • Filter produk per tipe<br> 
       • Tambah produk<br> 
       • Edit harga, stok &amp; foto<br> 
