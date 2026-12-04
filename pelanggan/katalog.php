@@ -137,7 +137,7 @@ $tampilan = $_SESSION['tampilan'] ?? 'carousel';
             <?php endif; ?>
         </a>
         <a href="../logout.php" class="btn btn-outline-light btn-sm">Logout</a>
-        <a href="../Fitur/tes.php" class="btn btn-outline-light btn-sm">🖥️ Cek Kompabilitas</a>
+        <a href="../Fitur/compability.php" class="btn btn-outline-light btn-sm">🖥️ Cek Kompabilitas</a>
     </div>
 </nav>
 
