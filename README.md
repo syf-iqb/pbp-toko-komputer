@@ -45,14 +45,14 @@ Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
     Download seluruh file pada repo ini (<b>Code → Download ZIP</b>), lalu ekstrak.
   </li>
   <li>
-    Letakkan folder proyek di folder web server dan beri nama <code>pbp-toko-komputer</code>:
+    Letakkan folder proyek di folder web server dengan nama bebas:
     <ul>
       <li>Jika menggunakan <b>XAMPP</b>, letakkan di folder <code>htdocs</code>, contoh: <code>htdocs/pbp-toko-komputer</code></li>
       <li>Jika menggunakan <b>WampServer</b>, letakkan di folder <code>www</code>, contoh: <code>www/pbp-toko-komputer</code></li>
     </ul>
   </li>
   <li>
-    Buka phpMyAdmin (<code>http://localhost/phpmyadmin</code>), buat database bernama <code>fulldata</code>, lalu import file <code>database/fulldata.sql</code>.
+    Buka phpMyAdmin (<code>http://localhost/phpmyadmin</code>), buat database bernama <code>fulldata</code>, lalu import file <code>database/fulldata.sql</code> yang ada di dalam folder repo dibagian database <code>...\database\fulldata.sql</code>.
   </li>
   <li>
     Buka <code>http://localhost/pbp-toko-komputer/</code> di browser.
