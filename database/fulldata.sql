@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 01, 2026 at 02:22 PM
+-- Generation Time: Dec 05, 2026 at 12:29 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.3.28
 
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS `cpu` (
 --
 
 INSERT INTO `cpu` (`id`, `nama`, `brand`, `socket_id`, `cores`, `tdp`, `harga`, `stok`, `foto`, `deskripsi`) VALUES
-(1, 'AMD Ryzen 7 9800X3D', 'AMD', 2, 8, 120, 8500000.00, 10, NULL, 'Prosesor gaming terbaik dengan teknologi 3D V-Cache, cocok untuk gaming performa tinggi.'),
+(1, 'AMD Ryzen 7 9800X3D', 'AMD', 2, 8, 120, 8500000.00, 9, NULL, 'Prosesor gaming terbaik dengan teknologi 3D V-Cache, cocok untuk gaming performa tinggi.'),
 (2, 'AMD Ryzen 5 5500', 'AMD', 1, 6, 65, 1800000.00, 14, NULL, 'Prosesor mid-range AMD dengan 6 core, efisien dan terjangkau untuk kebutuhan sehari-hari.'),
 (3, 'Intel Core i7-14700K', 'Intel', 3, 20, 125, 7200000.00, 8, NULL, 'Prosesor Intel generasi ke-14 dengan 20 core, ideal untuk multitasking dan content creation.'),
 (4, 'AMD Ryzen 9 9950X3D', 'AMD', 2, 16, 170, 12000000.00, 5, NULL, 'Flagship AMD dengan 16 core dan 3D V-Cache, performa gaming dan produktivitas kelas atas.'),
@@ -146,18 +146,33 @@ CREATE TABLE IF NOT EXISTS `orders` (
   `id` int NOT NULL AUTO_INCREMENT,
   `user_id` int NOT NULL,
   `total` decimal(12,2) NOT NULL,
-  `status` enum('pending','paid','done') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `status` enum('pending','paid','done','cancelled') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `midtrans_order_id` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `snap_token` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `payment_type` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_midtrans_order_id` (`midtrans_order_id`),
   KEY `user_id` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `orders`
 --
 
-INSERT INTO `orders` (`id`, `user_id`, `total`, `status`, `created_at`) VALUES
-(1, 2, 1800000.00, 'pending', '2026-12-01 11:16:39');
+INSERT INTO `orders` (`id`, `user_id`, `total`, `status`, `midtrans_order_id`, `snap_token`, `payment_type`, `created_at`) VALUES
+(1, 2, 1800000.00, 'pending', NULL, NULL, NULL, '2026-12-01 11:16:39'),
+(2, 2, 8500000.00, 'cancelled', NULL, NULL, NULL, '2026-12-05 10:50:29'),
+(3, 2, 8500000.00, 'cancelled', NULL, NULL, NULL, '2026-12-05 10:50:32'),
+(4, 2, 8500000.00, 'cancelled', NULL, NULL, NULL, '2026-12-05 10:51:10'),
+(5, 2, 8500000.00, 'cancelled', NULL, NULL, NULL, '2026-12-05 10:51:16'),
+(6, 2, 8500000.00, 'cancelled', NULL, NULL, NULL, '2026-12-05 10:51:29'),
+(7, 2, 8500000.00, 'cancelled', NULL, NULL, NULL, '2026-12-05 10:52:09'),
+(8, 2, 8500000.00, 'cancelled', NULL, NULL, NULL, '2026-12-05 10:55:35'),
+(9, 2, 8500000.00, 'cancelled', NULL, NULL, NULL, '2026-12-05 11:04:25'),
+(10, 2, 8500000.00, 'cancelled', NULL, NULL, NULL, '2026-12-05 11:05:33'),
+(11, 2, 8500000.00, 'cancelled', NULL, NULL, NULL, '2026-12-05 11:05:59'),
+(12, 2, 8500000.00, 'pending', 'TK-12-1796468834', 'f1b36653-f2bb-4033-a22c-6ee797b75198', NULL, '2026-12-05 11:07:14');
 
 -- --------------------------------------------------------
 
@@ -175,14 +190,25 @@ CREATE TABLE IF NOT EXISTS `order_items` (
   PRIMARY KEY (`id`),
   KEY `order_id` (`order_id`),
   KEY `product_id` (`product_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `order_items`
 --
 
 INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `quantity`, `price`) VALUES
-(1, 1, 1, 1, 1800000.00);
+(1, 1, 1, 1, 1800000.00),
+(2, 2, 2, 1, 8500000.00),
+(3, 3, 2, 1, 8500000.00),
+(4, 4, 2, 1, 8500000.00),
+(5, 5, 2, 1, 8500000.00),
+(6, 6, 2, 1, 8500000.00),
+(7, 7, 2, 1, 8500000.00),
+(8, 8, 2, 1, 8500000.00),
+(9, 9, 2, 1, 8500000.00),
+(10, 10, 2, 1, 8500000.00),
+(11, 11, 2, 1, 8500000.00),
+(12, 12, 2, 1, 8500000.00);
 
 -- --------------------------------------------------------
 
@@ -202,14 +228,15 @@ CREATE TABLE IF NOT EXISTS `products` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_part` (`part_type`,`part_id`),
   KEY `created_by` (`created_by`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `products`
 --
 
 INSERT INTO `products` (`id`, `part_type`, `part_id`, `price`, `stock`, `image`, `created_by`) VALUES
-(1, 'cpu', 2, 1800000.00, 0, NULL, NULL);
+(1, 'cpu', 2, 1800000.00, 0, NULL, NULL),
+(2, 'cpu', 1, 8500000.00, 0, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -350,8 +377,9 @@ CREATE TABLE IF NOT EXISTS `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `password`, `alamat`, `no_telepon`, `role`) VALUES
-(1, 'pobi', '$2y$10$aJo7tGrqrgdt.MfChDLq6upOORp7.hX518m9OZbf8w9zYmL56U6Iq', '222', '222', 'user'),
-(2, 'tes', '$2y$10$cYI5bD3GJpJyjSr71.Z6se0aokQ5EOx/WSlTAkHCn3oLzJzvybRuG', '22', '22', 'admin');
+(1, 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', NULL, NULL, 'admin'),
+(2, 'pobi', '$2y$10$aJo7tGrqrgdt.MfChDLq6upOORp7.hX518m9OZbf8w9zYmL56U6Iq', '222', '222', 'user'),
+(3, 'tes', '$2y$10$cYI5bD3GJpJyjSr71.Z6se0aokQ5EOx/WSlTAkHCn3oLzJzvybRuG', '22', '22', 'admin');
 
 --
 -- Constraints for dumped tables
