@@ -55,6 +55,9 @@ Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
     Buka phpMyAdmin (<code>http://localhost/phpmyadmin</code>), buat database bernama <code>fulldata</code>, lalu import file <code>database/fulldata.sql</code> yang ada di dalam folder repo dibagian database <code>...\database\fulldata.sql</code>.
   </li>
   <li>
+    Buat akun di website midtrans <link>(https://midtrans.com/id)</link>     
+  </li>
+  <li>
     Buka <code>http://localhost/pbp-toko-komputer/</code> di browser.
   </li>
 </ol>
