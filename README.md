@@ -18,7 +18,7 @@ Admin dapat menambah, edit, atau menghapus barang dagangan yang ada.
       • Filter produk per tipe<br> 
       • Keranjang belanja<br> 
       • Checkout<br>
-      • Pembayaran <br>
+      • Pembayaran via midtrans (sandbox)<br>
       • Review &amp; rating produk 
     </td> 
     <td valign="top"> 
