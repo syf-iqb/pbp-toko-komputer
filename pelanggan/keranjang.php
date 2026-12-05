@@ -32,60 +32,6 @@ if (isset($_GET['hapus'])) {
     exit;
 }
 
-if (isset($_POST['checkout']) && !empty($_SESSION['keranjang'])) {
-    $user_id = $_SESSION['user_id'];
-    $total   = 0;
-    $items   = [];
-
-    foreach ($_SESSION['keranjang'] as $key => $item) {
-        $tipe    = mysqli_real_escape_string($koneksi, $item['part_type']);
-        $part_id = (int) $item['part_id'];
-        $qty     = (int) $item['qty'];
-
-        $r = mysqli_query($koneksi, "SELECT harga, stok FROM `$tipe` WHERE id = $part_id");
-        if ($r && $row = mysqli_fetch_assoc($r)) {
-            if ($qty > $row['stok']) $qty = $row['stok'];
-            if ($qty > 0) {
-                $items[$key] = ['tipe' => $tipe, 'part_id' => $part_id, 'qty' => $qty, 'harga' => $row['harga']];
-                $total += $qty * $row['harga'];
-            }
-        }
-    }
-
-    if ($total > 0) {
-        mysqli_begin_transaction($koneksi);
-        try {
-            mysqli_query($koneksi, "INSERT INTO orders (user_id, total) VALUES ($user_id, $total)");
-            $order_id = mysqli_insert_id($koneksi);
-
-            foreach ($items as $item) {
-                $tipe    = $item['tipe'];
-                $part_id = $item['part_id'];
-                $qty     = $item['qty'];
-                $harga   = $item['harga'];
-
-                $p = mysqli_query($koneksi, "SELECT id FROM products WHERE part_type = '$tipe' AND part_id = $part_id");
-                if ($p && $prow = mysqli_fetch_assoc($p)) {
-                    $pid = $prow['id'];
-                } else {
-                    mysqli_query($koneksi, "INSERT INTO products (part_type, part_id, price, stock) VALUES ('$tipe', $part_id, $harga, 0)");
-                    $pid = mysqli_insert_id($koneksi);
-                }
-
-                mysqli_query($koneksi, "INSERT INTO order_items (order_id, product_id, quantity, price) VALUES ($order_id, $pid, $qty, $harga)");
-                mysqli_query($koneksi, "UPDATE `$tipe` SET stok = stok - $qty WHERE id = $part_id");
-            }
-
-            mysqli_commit($koneksi);
-            $_SESSION['keranjang'] = [];
-            header("Location: keranjang.php?success=1");
-            exit;
-        } catch (Exception $e) {
-            mysqli_rollback($koneksi);
-        }
-    }
-}
-
 $items_detail = [];
 $grand_total  = 0;
 
@@ -133,8 +79,20 @@ $_SESSION['grand_total'] = $grand_total;
 
 <div class="container mt-4" style="max-width: 850px;">
 
-    <?php if (isset($_GET['success'])): ?>
-        <div class="alert alert-success">Pesanan berhasil dibuat! Terima kasih sudah berbelanja.</div>
+    <?php $bayar = $_GET['bayar'] ?? ''; ?>
+    <?php if ($bayar === 'paid'): ?>
+        <div class="alert alert-success">Pembayaran berhasil! Terima kasih sudah berbelanja.</div>
+    <?php elseif ($bayar === 'pending'): ?>
+        <div class="alert alert-warning">Pembayaran belum selesai. Selesaikan pembayaranmu sebelum waktunya habis.</div>
+    <?php elseif ($bayar === 'cancelled'): ?>
+        <div class="alert alert-danger">Pembayaran gagal atau dibatalkan. Stok sudah dikembalikan.</div>
+    <?php endif; ?>
+
+    <?php if (!empty($_SESSION['pending_order_id'])): ?>
+        <div class="alert alert-warning d-flex justify-content-between align-items-center">
+            <span>Kamu punya pesanan yang menunggu pembayaran.</span>
+            <a href="pembayaran.php" class="btn btn-warning btn-sm">Lanjutkan Pembayaran</a>
+        </div>
     <?php endif; ?>
 
     <h4 class="mb-3">🛒 Keranjang Belanja</h4>
