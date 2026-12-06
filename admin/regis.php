@@ -29,12 +29,12 @@ if (isset($_POST['register'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../style/style.css">
-    <title>Register - Toko Komputer</title>
+    <title>Register - ArTech Computer Shop</title>
 </head>
 <body>
     <div class="container">
         <div class="kiri">
-            <h1 style="text-align: center;">Toko Komputer <br><span class="close"></span></h1>
+            <h1 style="text-align: center;">🖥️ ArTech Computer Shop <br><span class="close"></span></h1>
             <img src="../style/asset/pcfoto.png" alt="pc" width="60%" height="60%" style="display: block; margin: auto;">
         </div>
 

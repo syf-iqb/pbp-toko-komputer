@@ -91,7 +91,7 @@ $label_info = [$part_type => $info_map[$part_type]];
 <body class="bg-light">
 
 <nav class="navbar navbar-dark bg-dark px-4">
-    <span class="navbar-brand fw-bold">🖥️ Toko Komputer — Admin</span>
+    <span class="navbar-brand fw-bold">🖥️ ArTech Computer Shop — Admin</span>
     <div class="d-flex align-items-center gap-3">
         <span class="text-white">Halo, <?= htmlspecialchars($_SESSION['username']) ?></span>
         <a href="../logout.php" class="btn btn-outline-light btn-sm">Logout</a>

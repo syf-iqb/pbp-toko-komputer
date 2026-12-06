@@ -107,7 +107,7 @@ if (!empty($_SESSION['keranjang'])) {
 <body class="bg-light ">
 
  <nav class="navbar navbar-expand-md navbar-dark bg-dark px-4">
-    <span class="navbar-brand fw-bold">🖥️ Toko Komputer</span>
+    <span class="navbar-brand fw-bold">🖥️ ArTech Computer Shop</span>
 
     <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse" data-bs-target="#menuNav"
