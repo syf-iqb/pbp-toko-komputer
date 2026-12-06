@@ -90,12 +90,12 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-        <title>Pembayaran - Toko Komputer</title>
+        <title>Pembayaran - ArTech Computer Shop</title>
     </head>
     <body class="bg-light">
 
     <nav class="navbar navbar-expand-md navbar-dark bg-dark px-4">
-        <span class="navbar-brand fw-bold">🖥️ Toko Komputer</span>
+        <span class="navbar-brand fw-bold">🖥️ ArTech Computer Shop</span>
 
         <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse" data-bs-target="#menuNav"
