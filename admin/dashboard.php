@@ -117,17 +117,32 @@ foreach ($types_show as $type) {
         .card-overlay { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
         .card { position: relative; }
         .stok-habis { border: 2px dashed #dee2e6; opacity: .8; }
+        @media (max-width: 576px) {
+        .card-img-top { height: 120px; }
+        .card-body { padding: 0.75rem; }
+        .card-overlay .btn { padding: 0 6px; font-size: 12px; }
+        }
     </style>
+    
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-dark px-4">
-    <span class="navbar-brand fw-bold">🖥️ Toko Komputer — Admin</span>
-    <div class="d-flex align-items-center gap-3">
-        <span class="text-white">Halo, <?= htmlspecialchars($_SESSION['username']) ?></span>
-        <a href="../logout.php" class="btn btn-outline-light btn-sm">Logout</a>
-    </div>
-</nav>
+<nav class="navbar navbar-expand-md navbar-dark bg-dark px-4">
+        <span class="navbar-brand fw-bold">🖥️ Toko Komputer</span>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menuNav"
+                aria-controls="menuNav" aria-expanded="false" aria-label="Buka menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="menuNav">
+            <div class="d-flex flex-column flex-md-row align-items-md-center gap-2 pt-3 pt-md-0">
+                <span class="text-white">Halo, <?= htmlspecialchars($_SESSION['username']) ?></span>
+                <a href="../logout.php" class="btn btn-outline-light btn-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
 
 <div class="container mt-4">
 
@@ -158,9 +173,9 @@ foreach ($types_show as $type) {
         <?php endforeach; ?>
     </div>
 
-    <div class="row g-4">
+    <div class="row g-3">
     <?php foreach ($all_parts as $row): ?>
-        <div class="col-md-4 col-lg-3">
+        <div class="col-6 col-md-4 col-lg-3">
             <div class="card h-100 shadow-sm <?= $row['stok'] == 0 ? 'stok-habis' : '' ?>">
 
                 <?php if ($row['foto'] && file_exists(__DIR__ . '/../uploads/' . $row['foto'])): ?>
