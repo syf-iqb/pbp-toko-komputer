@@ -101,13 +101,22 @@ if (isset($_POST['tambah'])) {
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-dark px-4">
-    <span class="navbar-brand fw-bold">🖥️ Toko Komputer — Admin</span>
-    <div class="d-flex align-items-center gap-3">
-        <span class="text-white">Halo, <?= htmlspecialchars($_SESSION['username']) ?></span>
-        <a href="../logout.php" class="btn btn-outline-light btn-sm">Logout</a>
-    </div>
-</nav>
+<nav class="navbar navbar-expand-md navbar-dark bg-dark px-4">
+        <span class="navbar-brand fw-bold">🖥️ Toko Komputer</span>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menuNav"
+                aria-controls="menuNav" aria-expanded="false" aria-label="Buka menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="menuNav">
+            <div class="d-flex flex-column flex-md-row align-items-md-center gap-2 pt-3 pt-md-0">
+                <span class="text-white">Halo, <?= htmlspecialchars($_SESSION['username']) ?></span>
+                <a href="../logout.php" class="btn btn-outline-light btn-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
 
 <div class="container mt-4" style="max-width: 640px;">
 
