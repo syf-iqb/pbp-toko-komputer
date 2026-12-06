@@ -49,8 +49,9 @@ if (isset($_POST['login'])) {
 <body>
     <div class="container">
         <div class="kiri">
-            <h1 style="text-align: center;">Toko Komputer <br><span class="close"></span></h1>
-            <img src="style/asset/pcfoto.png" alt="pc" width="60%" height="60%" style="display: block; margin: auto;">
+            <h1 style="text-align: center;">ArTech <br><span class="close"></span></h1>
+            <h2 style="text-align: center;">Toko hardware komputer dengan kualitas terbaik, terlengkap, dan termurah <br><span class="close"></span></h2>
+            <img src="style/asset/artech.png" alt="pc" width="70%" height="50%" style="display: block; margin: auto;">
         </div>
 
         <div class="kanan">
