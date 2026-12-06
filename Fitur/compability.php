@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once '../koneksi/koneksi.php';
 $conn = $koneksi;
 require_once 'algoritma.php';
@@ -51,55 +52,83 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $rekomendasi  = rekomendasikan($hasil, $cpu, $mobo, $ram, $gpu, $psu, $conn);
     }
 }
+
+if (!isset($_SESSION['login'])) {
+    header("Location: ../index.php");
+    exit;
+}
+$total_keranjang = 0;
+if (!empty($_SESSION['keranjang'])) {
+    foreach ($_SESSION['keranjang'] as $item) $total_keranjang += $item['qty'];
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <title>Cek Kompatibilitas Rakitan PC</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cek Kompatibilitas Rakitan PC</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet">
+    
     <style>
         .ok    { color: #198754; }
         .gagal { color: #dc3545; }
 
         .select2-container--bootstrap-5 .select2-selection {
-            background-color: #212529;
+           
             border-color: #495057;
-            color: #fff;
+            color: #000000;
         }
         .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
-            color: #fff;
+            color: #000000;
         }
         .select2-container--bootstrap-5 .select2-dropdown {
-            background-color: #212529;
+           
             border-color: #495057;
-            color: #fff;
+            color: #000000;
         }
         .select2-container--bootstrap-5 .select2-search__field {
-            background-color: #343a40;
-            color: #fff;
+            
+            color: #000000;
             border-color: #495057;
         }
         .select2-container--bootstrap-5 .select2-results__option {
-            color: #fff;
+            color: #000000;
         }
         .select2-container--bootstrap-5 .select2-results__option--highlighted {
             background-color: #0d6efd;
-            color: #fff;
+            color: #ffffff; 
         }
         .select2-container--bootstrap-5 .select2-results__option--selected {
-            background-color: #343a40;
+           background-color: #e9ecef;   
+            color: #000000;
         }
     </style>
 </head>
-<body class="bg-dark text-white">
+<body class="bg-light ">
+
+ <nav class="navbar navbar-expand-md navbar-dark bg-dark px-4">
+    <span class="navbar-brand fw-bold">🖥️ Toko Komputer</span>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menuNav"
+            aria-controls="menuNav" aria-expanded="false" aria-label="Buka menu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="menuNav">
+        <div class="d-flex flex-column flex-md-row align-items-md-center gap-2 pt-3 pt-md-0">
+            <span class="text-white">Halo, <?= htmlspecialchars($_SESSION['username']) ?></span>
+            <a href="../pelanggan/keranjang.php" class="btn btn-outline-light btn-sm">🛒 Keranjang (<?= $total_keranjang ?>)</a>
+            <a href="../pelanggan/katalog.php" class="btn btn-outline-light btn-sm">🛍️ Katalog</a>
+            <a href="../logout.php" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
 <div class="container py-5">
     <h1 class="mb-2">Cek Kompatibilitas Rakitan PC</h1>
     <p class="text-secondary mb-4">Sistem pakar berbasis aturan untuk memeriksa kompatibilitas komponen PC.</p>
-    <div class="border rounded-4 p-4 shadow mb-5">
+    <div class="bg-white border rounded-4 p-4 shadow mb-5">
         <h4 class="mb-3">Pilih Komponen</h4>
         <form method="POST" action="">
             <div class="mb-3">
@@ -181,7 +210,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <h4>Hasil Evaluasi Aturan</h4>
             <ul class="list-group list-group-flush mb-3">
                 <?php foreach ($hasil as [$lolos, $pesan]): ?>
-                    <li class="list-group-item bg-transparent text-white border-secondary <?= $lolos ? 'ok' : 'gagal' ?>">
+                    <li class="list-group-item <?= $lolos ? 'ok' : 'gagal' ?>">
                         <strong><?= $lolos ? '✔ LOLOS' : '✘ GAGAL' ?></strong> &nbsp; <?= htmlspecialchars($pesan) ?>
                     </li>
                 <?php endforeach; ?>
@@ -204,7 +233,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <?php foreach ($rekomendasi as $key => $grup): ?>
                     <div class="mb-4">
-                        <h6 class="text-warning mb-2">
+                        <h6 class="text-primary fw-bold mb-2">
                             <?= htmlspecialchars($grup['label']) ?>
                         </h6>
 
@@ -212,8 +241,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             <p class="text-secondary small">Tidak ada alternatif yang ditemukan di database.</p>
                         <?php else: ?>
                             <div class="table-responsive">
-                                <table class="table table-dark table-bordered table-sm mb-0">
-                                    <thead class="table-secondary text-dark">
+                                <table class="table table-bordered table-sm mb-0">
+                                    <thead class="table-dark">
                                         <tr>
                                             <?php
                                             if ($key === 'R1_mobo'): ?>
@@ -271,7 +300,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <div class="row g-4 justify-content-center mb-5">
 
         <div class="col-12 col-md-4">
-            <div class="card h-100 bg-secondary text-white">
+            <div class="card h-100 shadow-sm">
                 <img src="foto/cpufoto.jpg" class="card-img-top" alt="CPU" style="height:180px; object-fit:cover;">
                 <div class="card-body">
                     <h5 class="card-title">CPU (Processor)</h5>
@@ -281,7 +310,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
 
         <div class="col-12 col-md-4">
-            <div class="card h-100 bg-secondary text-white">
+            <div class="card h-100 shadow-sm">
                 <img src="foto/ramfoto.jpg" class="card-img-top" alt="RAM" style="height:180px; object-fit:cover;">
                 <div class="card-body">
                     <h5 class="card-title">RAM (Memori)</h5>
@@ -291,7 +320,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
 
         <div class="col-12 col-md-4">
-            <div class="card h-100 bg-secondary text-white">
+            <div class="card h-100 shadow-sm">
                 <img src="foto/motherboardfoto.jpg" class="card-img-top" alt="Motherboard" style="height:180px; object-fit:cover;">
                 <div class="card-body">
                     <h5 class="card-title">Motherboard</h5>
@@ -301,7 +330,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
 
         <div class="col-12 col-md-4">
-            <div class="card h-100 bg-secondary text-white">
+            <div class="card h-100 shadow-sm">
                 <img src="foto/vgafoto.jpg" class="card-img-top" alt="GPU" style="height:180px; object-fit:cover;">
                 <div class="card-body">
                     <h5 class="card-title">GPU (Kartu Grafis)</h5>
@@ -311,7 +340,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
 
         <div class="col-12 col-md-4">
-            <div class="card h-100 bg-secondary text-white">
+            <div class="card h-100 shadow-sm">
                 <img src="foto/psufoto.jpg" class="card-img-top" alt="PSU" style="height:180px; object-fit:cover;">
                 <div class="card-body">
                     <h5 class="card-title">PSU (Power Supply)</h5>
@@ -357,5 +386,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         });
     });
 </script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
