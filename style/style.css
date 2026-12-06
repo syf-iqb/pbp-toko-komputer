@@ -109,5 +109,13 @@
     .login:hover {
         background-color: #2a6ebd;
     }
+    @media (max-width: 768px) {
+    .container { flex-direction: column; height: auto; }
+    .kiri  { width: 100%; border-right: none; border-bottom: 3px solid grey; padding: 10px 0 20px; }
+    .kiri img { max-width: 60%; height: auto; }
+    .kanan { width: 100%; padding: 20px 0; }
+    .kanan input { height: 55px; font-size: 16px; }
+   }
+
      
     
