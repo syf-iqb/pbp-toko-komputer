@@ -68,14 +68,25 @@ $_SESSION['grand_total'] = $grand_total;
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-dark px-4">
+<nav class="navbar navbar-expand-md navbar-dark bg-dark px-4">
     <span class="navbar-brand fw-bold">🖥️ Toko Komputer</span>
-    <div class="d-flex align-items-center gap-3">
-        <span class="text-white">Halo, <?= htmlspecialchars($_SESSION['username']) ?></span>
-        <a href="katalog.php" class="btn btn-outline-light btn-sm">← Lanjut Belanja</a>
-        <a href="../logout.php" class="btn btn-outline-light btn-sm">Logout</a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menuNav"
+            aria-controls="menuNav" aria-expanded="false" aria-label="Buka menu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="menuNav">
+        <div class="d-flex flex-column flex-md-row align-items-md-center gap-2 pt-3 pt-md-0">
+            <span class="text-white">Halo, <?= htmlspecialchars($_SESSION['username']) ?></span>
+            <a href="../pelanggan/katalog.php" class="btn btn-outline-light btn-sm">🛍️ Katalog</a>
+            <a href="../Fitur/compability.php" class="btn btn-outline-light btn-sm">🖥️ Cek Kompabilitas</a>
+            <a href="../logout.php" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
     </div>
 </nav>
+
 
 <div class="container mt-4" style="max-width: 850px;">
 
@@ -107,6 +118,7 @@ $_SESSION['grand_total'] = $grand_total;
     <form method="POST">
         <div class="card">
             <div class="card-body p-0">
+                <div class="table-responsive">
                 <table class="table mb-0 align-middle">
                     <thead class="table-dark">
                         <tr>
@@ -142,23 +154,28 @@ $_SESSION['grand_total'] = $grand_total;
                     <?php endforeach; ?>
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
 
-        <div class="d-flex justify-content-between align-items-center mt-3">
-            <button type="submit" name="update" class="btn btn-outline-secondary">Update Keranjang</button>
-            <div class="text-end">
-                <p class="fs-5 fw-bold mb-2">Total: Rp <?= number_format($grand_total, 0, ',', '.') ?></p>
-                
-                <button type="button" class="btn btn-success px-4"
-                    onclick="if (confirm('Lanjutkan checkout?')) location.href='pembayaran.php'">
-                    Pilih Metode Pembayaran
+        <p class="fs-5 fw-bold text-end mt-3 mb-3">Total: Rp <?= number_format($grand_total, 0, ',', '.') ?></p>
+
+        <div class="row g-2 justify-content-md-end">
+            <div class="col-6 col-md-auto">
+            <button type="submit" name="update" class="btn btn-outline-secondary w-100">
+             Update Keranjang
+            </button>
+            </div>
+            <div class="col-6 col-md-auto">
+                <button type="button" class="btn btn-success px-md-4 w-100"
+                onclick="if (confirm('Lanjutkan checkout?')) location.href='pembayaran.php'">
+                 Pilih Metode Pembayaran
                 </button>
             </div>
         </div>
-    </form>
+        </form>
 
-    <?php endif; ?>
+<?php endif; ?>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
